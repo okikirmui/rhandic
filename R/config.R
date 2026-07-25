@@ -122,6 +122,7 @@ handic_dictionary_path <- function(path = NULL) {
 #'
 #' @param path Optional explicit HanDic dictionary directory.
 #' @return A normalized absolute path to a validated dictionary.
+#' @rdname handic_info
 #' @export
 handic_dicdir <- function(path = NULL) {
   handic_dictionary_path(path)
@@ -152,6 +153,7 @@ handic_dicdir <- function(path = NULL) {
 #'
 #' @param dicdir Optional explicit HanDic dictionary directory.
 #' @return A non-empty character scalar.
+#' @rdname handic_info
 #' @export
 handic_version <- function(dicdir = NULL) {
   dictionary <- handic_dicdir(dicdir)

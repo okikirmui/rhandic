@@ -31,6 +31,27 @@ convert_text_to_hanja_hangul("공기 진짜 좋다.")
 文脈的な曖昧性は解消しないため、例えば`자신`に対して`自信`と`自身`のうち
 意図しない表記が選ばれる可能性があります。
 
+## 複数文書向け高水準API
+
+```r
+texts <- c(
+  doc1 = "공기 진짜 좋다.",
+  doc2 = "얼굴이 좋아 보여요."
+)
+
+ko_tokenize(texts)
+ko_pos(texts)
+ko_count(
+  texts,
+  by = "token_pos",
+  pos_keep = c("NNG", "NNP")
+)
+```
+
+名前付きvectorの名前は文書IDになります。名前がない場合は`text1`,
+`text2`, ...を生成し、空・`NA`の名前は補完、重複名は`_1`, `_2`, ...
+で一意化します。`NA_character_`と空文字はトークン0件として扱います。
+
 ## 環境確認
 
 ```r

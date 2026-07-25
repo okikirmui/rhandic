@@ -5,6 +5,7 @@
 #'
 #' @inheritParams parse
 #' @return An unnamed UTF-8 character vector.
+#' @rdname basic-analysis
 #' @export
 tokenize <- function(text, dicdir = NULL, mecab = NULL) {
   result <- pos(text, dicdir = dicdir, mecab = mecab)
@@ -20,6 +21,7 @@ tokenize <- function(text, dicdir = NULL, mecab = NULL) {
 #' @inheritParams parse
 #' @param mode `"base"` for HanDic lemmas or `"surface"` for composed surfaces.
 #' @return An unnamed UTF-8 character vector.
+#' @rdname basic-analysis
 #' @export
 tokenize_hangul <- function(text, mode = "base", dicdir = NULL, mecab = NULL) {
   if (!is.character(mode) || length(mode) != 1L || is.na(mode)) {
@@ -39,6 +41,7 @@ tokenize_hangul <- function(text, mode = "base", dicdir = NULL, mecab = NULL) {
 #'
 #' @inheritParams parse
 #' @return A data frame with character columns `token` and `pos`.
+#' @rdname basic-analysis
 #' @export
 pos <- function(text, dicdir = NULL, mecab = NULL) {
   nodes <- .parse_mecab_nodes(
@@ -64,6 +67,7 @@ pos <- function(text, dicdir = NULL, mecab = NULL) {
 #'
 #' @inheritParams parse
 #' @return A data frame with character columns `token` and `pos`.
+#' @rdname basic-analysis
 #' @export
 pos_tag <- function(text, dicdir = NULL, mecab = NULL) {
   nodes <- .parse_mecab_nodes(
