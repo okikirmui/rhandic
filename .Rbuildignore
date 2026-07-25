@@ -4,6 +4,7 @@
 ^API_COMPATIBILITY\.md$
 ^ARCHITECTURE\.md$
 ^DEVELOPMENT_PLAN\.md$
+^R_HIGH_LEVEL_API_COMPATIBILITY\.md$
 ^DEVELOPING\.md$
 ^rmecabhandic\.code-workspace$
 ^.*\.Rcheck$

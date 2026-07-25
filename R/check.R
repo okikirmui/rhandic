@@ -26,6 +26,7 @@
 #' dictionary files, UTF-8 handling, and a small Korean parsing request.
 #'
 #' @return A structured list of class `rmecabhandic_check`.
+#' @rdname handic_info
 #' @export
 handic_check <- function() {
   result <- list(
@@ -103,6 +104,7 @@ handic_check <- function() {
   result
 }
 
+#' @rdname handic_info
 #' @export
 print.rmecabhandic_check <- function(x, ...) {
   cat("rmecabhandic setup:", if (isTRUE(x$ok)) "OK" else "NOT OK", "\n")
