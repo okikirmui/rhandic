@@ -1,0 +1,13 @@
+^\.agents$
+^\.codex$
+^\.git$
+^API_COMPATIBILITY\.md$
+^ARCHITECTURE\.md$
+^DEVELOPMENT_PLAN\.md$
+^DEVELOPING\.md$
+^rmecabhandic\.code-workspace$
+^.*\.Rcheck$
+^.*\.tar\.gz$
+^\.github$
+^LICENSE\.handic$
+^LICENSE\.md$

@@ -1,0 +1,23 @@
+Package: rmecabhandic
+Type: Package
+Title: Minimal R Interface to HanDic Through MeCab
+Version: 0.0.1
+Authors@R:
+    person("Yoshinori", "Sugai", email = "okikirmui+github@gmail.com",
+           role = c("aut", "cre"))
+Author: Yoshinori Sugai [aut, cre]
+Maintainer: Yoshinori Sugai <okikirmui+github@gmail.com>
+Description: Provides a minimal command-line interface for parsing modern
+    Korean text with MeCab and a bundled snapshot of the HanDic dictionary.
+    Hangul syllables are converted to the canonical Jamo representation
+    required by HanDic before invoking MeCab. The MeCab command-line
+    executable remains an external system requirement.
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.3.2
+URL: https://github.com/okikirmui/rmecabhandic
+BugReports: https://github.com/okikirmui/rmecabhandic/issues
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+SystemRequirements: MeCab 0.996 or compatible UTF-8 command-line build

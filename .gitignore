@@ -1,0 +1,15 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Renviron
+
+*.Rcheck/
+*.tar.gz
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+*.code-workspace

@@ -1,0 +1,23 @@
+citHeader("To cite the rmecabhandic R package:")
+
+package_citation <- bibentry(
+  bibtype = "Manual",
+  title = "rmecabhandic: R Interface to the HanDic MeCab Dictionary",
+  author = person("rmecabhandic", "contributors"),
+  year = "2026",
+  note = "R package version 0.0.1",
+  url = "https://github.com/okikirmui/rmecabhandic"
+)
+
+citHeader("When using the bundled dictionary content, also cite HanDic:")
+
+handic_citation <- bibentry(
+  bibtype = "Manual",
+  title = "HanDic: Morphological Analysis Dictionary for Contemporary Korean",
+  author = person("Yoshinori", "Sugai"),
+  year = "2026",
+  url = "https://github.com/okikirmui/handic",
+  note = "Bundled dictionary snapshot v20260503"
+)
+
+c(package_citation, handic_citation)

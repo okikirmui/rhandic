@@ -1,0 +1,9 @@
+Dictionary: HanDic
+Version: v20260503
+Source-Repository: https://github.com/okikirmui/handic
+Snapshot-Repository: https://github.com/okikirmui/handic-py
+Snapshot-Commit: a4d6ad6bd30ff1d1b972ed5d457f07ee9287f4d4
+Snapshot-Date: 2026-05-03
+Metadata-Created: 2026-07-25
+License: BSD-3-Clause
+Files: char.bin, dicrc, matrix.bin, sys.dic, unk.dic
