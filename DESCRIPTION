@@ -1,7 +1,7 @@
 Package: rmecabhandic
 Type: Package
 Title: Minimal R Interface to HanDic Through MeCab
-Version: 0.0.1
+Version: 0.0.2
 Authors@R:
     person("Yoshinori", "Sugai", email = "okikirmui+github@gmail.com",
            role = c("aut", "cre"))
@@ -18,6 +18,7 @@ RoxygenNote: 7.3.3
 URL: https://github.com/okikirmui/rmecabhandic
 BugReports: https://github.com/okikirmui/rmecabhandic/issues
 Suggests:
+    quanteda (>= 2.0.0),
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
 SystemRequirements: MeCab 0.996 or compatible UTF-8 command-line build
