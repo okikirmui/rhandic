@@ -91,6 +91,89 @@ ko_count <- function(
   .count_high_level(data, by)
 }
 
+#' Create a quanteda document-feature matrix
+#'
+#' Analyzes Korean documents with HanDic and constructs a frequency-weighted
+#' [quanteda::dfm] without asking quanteda to tokenize the source text again.
+#' Input names become document names using the same completion and
+#' uniquification rules as [ko_tokenize()]. `NA`, empty, and fully filtered
+#' documents are retained as zero-token rows.
+#'
+#' Package `quanteda` is required only when this function is called.
+#'
+#' @inheritParams ko_tokenize
+#' @param pos_keep `NULL` to retain all Sejong Project POS tags, or a character
+#'   vector of tags to retain. `character(0)` removes every token while
+#'   retaining all documents.
+#' @return A `quanteda` dfm whose cells contain per-document token frequencies.
+#' @examples
+#' if (interactive() && requireNamespace("quanteda", quietly = TRUE)) {
+#'   texts <- c(
+#'     doc1 = "한국어를 공부합니다.",
+#'     doc2 = "한국어 교육을 연구합니다."
+#'   )
+#'   ko_dfm(texts, pos_keep = c("NNG", "NNP"))
+#' }
+#' @export
+ko_dfm <- function(
+  text,
+  mode = c("base", "surface"),
+  pos_keep = NULL
+) {
+  mode <- match.arg(mode)
+  .validate_high_level_text(text)
+  .validate_pos_keep(pos_keep)
+  .require_quanteda()
+
+  doc_ids <- .normalize_document_ids(text)
+  if (!is.null(pos_keep) && length(pos_keep) == 0L) {
+    tokens <- stats::setNames(
+      rep(list(character()), length(doc_ids)),
+      doc_ids
+    )
+    return(.token_list_to_dfm(tokens))
+  }
+
+  parsed <- .analyze_korean_documents(text, mode)
+  data <- .filter_high_level_pos(parsed$data, pos_keep)
+  tokens <- .high_level_token_list(data, parsed$doc_ids)
+  .token_list_to_dfm(tokens)
+}
+
+.require_quanteda <- function(
+  available = requireNamespace("quanteda", quietly = TRUE)
+) {
+  if (!isTRUE(available)) {
+    stop(
+      "Package 'quanteda' is required for ko_dfm(). ",
+      "Install it with install.packages(\"quanteda\").",
+      call. = FALSE
+    )
+  }
+  invisible(TRUE)
+}
+
+.high_level_token_list <- function(data, doc_ids) {
+  result <- stats::setNames(
+    rep(list(character()), length(doc_ids)),
+    doc_ids
+  )
+  if (nrow(data) == 0L) {
+    return(result)
+  }
+
+  for (index in seq_along(doc_ids)) {
+    rows <- data$doc_index == index
+    result[[index]] <- unname(data$token[rows])
+  }
+  result
+}
+
+.token_list_to_dfm <- function(tokens) {
+  token_object <- quanteda::as.tokens(tokens)
+  quanteda::dfm(token_object, tolower = FALSE)
+}
+
 .validate_high_level_text <- function(text) {
   if (!is.character(text)) {
     stop("`text` must be a character vector.", call. = FALSE)

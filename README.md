@@ -46,11 +46,20 @@ ko_count(
   by = "token_pos",
   pos_keep = c("NNG", "NNP")
 )
+
+mat <- ko_dfm(
+  texts,
+  pos_keep = c("NNG", "NNP")
+)
+mat
+quanteda::topfeatures(mat)
 ```
 
 名前付きvectorの名前は文書IDになります。名前がない場合は`text1`,
 `text2`, ...を生成し、空・`NA`の名前は補完、重複名は`_1`, `_2`, ...
 で一意化します。`NA_character_`と空文字はトークン0件として扱います。
+`ko_dfm()`にはSuggestsパッケージの`quanteda`が必要で、返されたDFMには
+通常のquanteda処理をそのまま適用できます。
 
 ## 環境確認
 
