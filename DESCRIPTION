@@ -1,7 +1,7 @@
 Package: rmecabhandic
 Type: Package
 Title: Minimal R Interface to HanDic Through MeCab
-Version: 0.0.2
+Version: 0.0.3
 Authors@R:
     person("Yoshinori", "Sugai", email = "okikirmui+github@gmail.com",
            role = c("aut", "cre"))

@@ -61,6 +61,27 @@ quanteda::topfeatures(mat)
 `ko_dfm()`にはSuggestsパッケージの`quanteda`が必要で、返されたDFMには
 通常のquanteda処理をそのまま適用できます。
 
+## テキストファイルとディレクトリ
+
+```r
+freq <- ko_freq_file(
+  "sample.txt",
+  by = "token_pos",
+  pos_keep = c("NNG", "NNP")
+)
+freq
+
+mat <- ko_dfm_dir(
+  "texts",
+  pos_keep = c("NNG", "NNP")
+)
+mat
+```
+
+ファイル全体を1文書としてUTF-8で読み込みます。`ko_dfm_dir()`は既定で
+ディレクトリ直下の`.txt`と`.TXT`を対象にし、`recursive = TRUE`では
+サブディレクトリを含め、ルートからの相対パスを文書IDにします。
+
 ## 環境確認
 
 ```r
