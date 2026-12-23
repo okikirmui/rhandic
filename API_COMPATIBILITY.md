@@ -1,4 +1,4 @@
-# handic-py / rmecabhandic API 互換性
+# handic-py / rhandic API 互換性
 
 ## 基準
 
@@ -174,7 +174,7 @@ convert_text_to_hanja_hangul("공기 진짜 좋다.")
 
 ## 横断的な型・edge case 方針
 
-| ケース | Python 現行挙動 | rmecabhandic 初期方針 | 判定 |
+| ケース | Python 現行挙動 | rhandic 初期方針 | 判定 |
 |---|---|---|---|
 | scalar UTF-8 | `str` | length-1 character | 意味的互換 |
 | character vector | 非対応 | core は非対応 | 意味的互換 |

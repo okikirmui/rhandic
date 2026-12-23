@@ -1,6 +1,6 @@
 test_that("quanteda requirement reports an actionable error", {
   expect_error(
-    rmecabhandic:::.require_quanteda(FALSE),
+    rhandic:::.require_quanteda(FALSE),
     "install.packages\\(\"quanteda\"\\)"
   )
 })
@@ -16,7 +16,7 @@ test_that("long results become a complete named token list", {
   )
 
   expect_identical(
-    rmecabhandic:::.high_level_token_list(
+    rhandic:::.high_level_token_list(
       data,
       c("first", "empty", "third")
     ),
@@ -35,7 +35,7 @@ test_that("token lists preserve boundaries, empty documents, and frequencies", {
     empty = character(),
     doc3 = c("R")
   )
-  result <- rmecabhandic:::.token_list_to_dfm(tokens)
+  result <- rhandic:::.token_list_to_dfm(tokens)
 
   expect_s4_class(result, "dfm")
   expect_identical(quanteda::docnames(result), names(tokens))
@@ -49,11 +49,11 @@ test_that("token lists preserve boundaries, empty documents, and frequencies", {
 test_that("all-empty and zero-document token lists make valid dfms", {
   testthat::skip_if_not_installed("quanteda")
 
-  all_empty <- rmecabhandic:::.token_list_to_dfm(list(
+  all_empty <- rhandic:::.token_list_to_dfm(list(
     first = character(),
     second = character()
   ))
-  zero <- rmecabhandic:::.token_list_to_dfm(
+  zero <- rhandic:::.token_list_to_dfm(
     stats::setNames(list(), character())
   )
 
@@ -66,7 +66,7 @@ test_that("all-empty and zero-document token lists make valid dfms", {
 test_that("ko_dfm preserves document IDs and base token counts", {
   testthat::skip_if_not_installed("quanteda")
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
 
   texts <- stats::setNames(
@@ -91,7 +91,7 @@ test_that("ko_dfm preserves document IDs and base token counts", {
 test_that("ko_dfm mode and POS filtering affect features without losing docs", {
   testthat::skip_if_not_installed("quanteda")
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
 
   texts <- c(first = "공기 진짜 좋다.", second = "얼굴이 좋아 보여요.")

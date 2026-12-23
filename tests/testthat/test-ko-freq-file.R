@@ -1,6 +1,6 @@
 test_that("ko_freq_file matches ko_count for all grouping modes", {
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
   root <- .phase5c_tempdir("freq files ")
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
@@ -12,7 +12,7 @@ test_that("ko_freq_file matches ko_count for all grouping modes", {
     ),
     file
   )
-  text <- rmecabhandic:::.read_text_file(file)
+  text <- rhandic:::.read_text_file(file)
 
   for (by in c("token", "pos", "token_pos")) {
     expect_identical(

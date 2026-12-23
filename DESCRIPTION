@@ -1,4 +1,4 @@
-Package: rmecabhandic
+Package: rhandic
 Type: Package
 Title: Minimal R Interface to HanDic Through MeCab
 Version: 0.0.3
@@ -15,8 +15,8 @@ Description: Provides a minimal command-line interface for parsing modern
 License: MIT + file LICENSE
 Encoding: UTF-8
 RoxygenNote: 7.3.3
-URL: https://github.com/okikirmui/rmecabhandic
-BugReports: https://github.com/okikirmui/rmecabhandic/issues
+URL: https://github.com/okikirmui/rhandic
+BugReports: https://github.com/okikirmui/rhandic/issues
 Suggests:
     quanteda (>= 2.0.0),
     testthat (>= 3.0.0)

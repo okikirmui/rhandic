@@ -1,5 +1,5 @@
 test_that("HanDic dictionary paths with spaces are accepted", {
-  root <- tempfile("rmecabhandic dictionary ")
+  root <- tempfile("rhandic dictionary ")
   dir.create(root)
   on.exit(unlink(root, recursive = TRUE, force = TRUE), add = TRUE)
 
@@ -9,24 +9,24 @@ test_that("HanDic dictionary paths with spaces are accepted", {
   resolved <- handic_dictionary_path(root)
   expect_true(dir.exists(resolved))
   expect_false(grepl("\\\\", resolved))
-  expect_match(resolved, "rmecabhandic dictionary", fixed = TRUE)
+  expect_match(resolved, "rhandic dictionary", fixed = TRUE)
 })
 
 test_that("dictionary lookup supports option-based specification", {
-  root <- tempfile("rmecabhandic-option-")
+  root <- tempfile("rhandic-option-")
   dir.create(root)
   on.exit(unlink(root, recursive = TRUE, force = TRUE), add = TRUE)
 
   required <- c("char.bin", "dicrc", "matrix.bin", "sys.dic", "unk.dic")
   expect_true(all(file.create(file.path(root, required))))
 
-  old <- options("rmecabhandic.dicdir" = root)
+  old <- options("rhandic.dicdir" = root)
   on.exit(options(old), add = TRUE)
   expect_identical(handic_dictionary_path(), normalizePath(root, winslash = "/"))
 })
 
 test_that("incomplete dictionaries are rejected", {
-  root <- tempfile("rmecabhandic-incomplete-")
+  root <- tempfile("rhandic-incomplete-")
   dir.create(root)
   on.exit(unlink(root, recursive = TRUE, force = TRUE), add = TRUE)
 
@@ -47,7 +47,7 @@ test_that("MeCab is detected from an explicit executable or PATH", {
 })
 
 test_that("Windows-style paths are safely quoted as one process argument", {
-  quoted <- rmecabhandic:::.quote_process_arg(
+  quoted <- rhandic:::.quote_process_arg(
     "C:\\Program Files\\HanDic Dictionary"
   )
   expect_length(quoted, 1L)

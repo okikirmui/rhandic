@@ -34,7 +34,7 @@
     return("")
   }
   package_line <- readLines(description, warn = FALSE, encoding = "UTF-8")
-  if (!any(grepl("^Package:[[:space:]]+rmecabhandic$", package_line))) {
+  if (!any(grepl("^Package:[[:space:]]+rhandic$", package_line))) {
     return("")
   }
   candidate
@@ -65,19 +65,19 @@
 #' Locate and validate a HanDic dictionary
 #'
 #' The explicit `path` takes priority, followed by the
-#' `rmecabhandic.dicdir` option, the `RMECABHANDIC_DICDIR` environment variable,
+#' `rhandic.dicdir` option, the `RHANDIC_DICDIR` environment variable,
 #' and a dictionary installed under `dic/handic` in this package.
 #'
 #' @param path Optional path to a HanDic binary dictionary directory.
 #' @return A normalized absolute dictionary path.
 #' @export
 handic_dictionary_path <- function(path = NULL) {
-  bundled <- system.file("dic", "handic", package = "rmecabhandic")
+  bundled <- system.file("dic", "handic", package = "rhandic")
   external <- .first_valid_dictionary(.external_dictionary_candidates())
   candidate <- .first_nonempty(list(
     path,
-    getOption("rmecabhandic.dicdir"),
-    Sys.getenv("RMECABHANDIC_DICDIR", unset = ""),
+    getOption("rhandic.dicdir"),
+    Sys.getenv("RHANDIC_DICDIR", unset = ""),
     bundled,
     .development_dictionary_path(),
     external
@@ -88,7 +88,7 @@ handic_dictionary_path <- function(path = NULL) {
       paste(
         "HanDic dictionary not found.",
         "Set it with `handic_dictionary_path(path)`,",
-        "`options(\"rmecabhandic.dicdir\"=...)`, or `RMECABHANDIC_DICDIR`.",
+        "`options(\"rhandic.dicdir\"=...)`, or `RHANDIC_DICDIR`.",
         "The installed package normally includes HanDic under dic/handic."
       ),
       call. = FALSE
@@ -218,7 +218,7 @@ handic_version <- function(dicdir = NULL) {
   if (.is_windows()) {
     return(paste(
       "On Windows, install a 64-bit UTF-8 MeCab build and add its bin",
-      "directory to PATH, or set RMECABHANDIC_MECAB."
+      "directory to PATH, or set RHANDIC_MECAB."
     ))
   }
   if (identical(Sys.info()[["sysname"]], "Darwin")) {
@@ -235,8 +235,8 @@ handic_version <- function(dicdir = NULL) {
 
 #' Locate the MeCab command-line executable
 #'
-#' The explicit `path` takes priority, followed by the `rmecabhandic.mecab`
-#' option, the `RMECABHANDIC_MECAB` environment variable, and `PATH`.
+#' The explicit `path` takes priority, followed by the `rhandic.mecab`
+#' option, the `RHANDIC_MECAB` environment variable, and `PATH`.
 #'
 #' @param path Optional path or command name for MeCab.
 #' @return A normalized executable path.
@@ -244,8 +244,8 @@ handic_version <- function(dicdir = NULL) {
 mecab_executable <- function(path = NULL) {
   configured <- .first_nonempty(list(
     path,
-    getOption("rmecabhandic.mecab"),
-    Sys.getenv("RMECABHANDIC_MECAB", unset = "")
+    getOption("rhandic.mecab"),
+    Sys.getenv("RHANDIC_MECAB", unset = "")
   ))
   if (!is.null(configured)) {
     .validate_scalar_path(configured, "MeCab executable")
@@ -256,8 +256,8 @@ mecab_executable <- function(path = NULL) {
     stop(
       "Configured MeCab executable is missing or not executable: ",
       configured,
-      ". Set `mecab`, `options(\"rmecabhandic.mecab\"=...)`, or ",
-      "`RMECABHANDIC_MECAB` to a valid UTF-8 MeCab CLI.",
+      ". Set `mecab`, `options(\"rhandic.mecab\"=...)`, or ",
+      "`RHANDIC_MECAB` to a valid UTF-8 MeCab CLI.",
       call. = FALSE
     )
   }
@@ -278,7 +278,7 @@ mecab_executable <- function(path = NULL) {
       "Checked PATH and:",
       paste(.mecab_platform_candidates(), collapse = ", "),
       "Specify it with the `mecab` function argument,",
-      "`options(\"rmecabhandic.mecab\"=...)`, or `RMECABHANDIC_MECAB`.",
+      "`options(\"rhandic.mecab\"=...)`, or `RHANDIC_MECAB`.",
       .mecab_installation_hint()
     ),
     call. = FALSE

@@ -1,6 +1,6 @@
 # Licensing
 
-The `rmecabhandic` R wrapper code is distributed under the MIT license stated
+The `rhandic` R wrapper code is distributed under the MIT license stated
 in `LICENSE`.
 
 The bundled HanDic dictionary snapshot is a separate linguistic work,

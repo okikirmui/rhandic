@@ -1,7 +1,7 @@
 test_that("ko_dfm_dir creates one ordered document per text file", {
   testthat::skip_if_not_installed("quanteda")
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
   root <- .phase5c_tempdir("dfm 경로 ")
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
@@ -28,7 +28,7 @@ test_that("ko_dfm_dir creates one ordered document per text file", {
 test_that("ko_dfm_dir supports surface mode and POS filtering", {
   testthat::skip_if_not_installed("quanteda")
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
   root <- .phase5c_tempdir()
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
@@ -44,7 +44,7 @@ test_that("ko_dfm_dir supports surface mode and POS filtering", {
 test_that("recursive document IDs are relative paths and remain unique", {
   testthat::skip_if_not_installed("quanteda")
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
   root <- .phase5c_tempdir()
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
@@ -64,7 +64,7 @@ test_that("recursive document IDs are relative paths and remain unique", {
 test_that("ko_dfm_dir handles BOM and CRLF without changing documents", {
   testthat::skip_if_not_installed("quanteda")
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
   root <- .phase5c_tempdir()
   on.exit(unlink(root, recursive = TRUE), add = TRUE)
@@ -104,7 +104,7 @@ test_that("ko_dfm_dir delegates quanteda requirement to ko_dfm", {
     .require_quanteda = function(...) {
       stop("Package 'quanteda' is required for ko_dfm().", call. = FALSE)
     },
-    .package = "rmecabhandic"
+    .package = "rhandic"
   )
   expect_error(ko_dfm_dir(root), "quanteda")
 })

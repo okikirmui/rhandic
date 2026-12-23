@@ -1,6 +1,6 @@
 test_that("ko_tokenize always returns a named list", {
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
 
   one <- ko_tokenize("공기 진짜 좋다.")
@@ -25,7 +25,7 @@ test_that("ko_tokenize always returns a named list", {
 
 test_that("ko_tokenize handles unknown, ASCII, numbers, and punctuation", {
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
 
   unknown <- ko_tokenize(c(x = "뷁?"))

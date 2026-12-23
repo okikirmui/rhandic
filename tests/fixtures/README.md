@@ -12,7 +12,7 @@
 1. Python環境へ、比較対象commitの`handic`、`mecab-python3`、`jamotools`を導入する。
 2. `handic.VERSION`と、R側で指定するHanDicの`version`ファイルが一致することを確認する。
 3. 各入力についてPythonの`handic.parse(text)`をUTF-8のfixtureへ保存する。
-4. Rの`rmecabhandic::parse(text, dicdir=...)`を保存する。
+4. Rの`rhandic::parse(text, dicdir=...)`を保存する。
 5. CRLFをLFへ正規化した後、少なくとも次を比較する。
    - node数と順序
    - raw Jamo surface
@@ -36,7 +36,7 @@ Path("python.txt").write_text(handic.parse(text), encoding="utf-8")
 ```r
 text <- "어디서 노나요?"
 writeChar(
-  rmecabhandic::parse(text, dicdir = Sys.getenv("RMECABHANDIC_TEST_DICDIR")),
+  rhandic::parse(text, dicdir = Sys.getenv("RHANDIC_TEST_DICDIR")),
   "r.txt",
   eos = NULL,
   useBytes = TRUE

@@ -85,7 +85,7 @@ test_that("non-executable files are rejected on Unix", {
 test_that("setup diagnostics are structured and programmatically useful", {
   result <- handic_check()
 
-  expect_s3_class(result, "rmecabhandic_check")
+  expect_s3_class(result, "rhandic_check")
   expect_named(
     result,
     c(

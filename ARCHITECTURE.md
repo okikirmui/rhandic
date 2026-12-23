@@ -1,12 +1,12 @@
-# rmecabhandic アーキテクチャ設計
+# rhandic アーキテクチャ設計
 
 ## 1. プロジェクト目的
 
-`rmecabhandic` は、現代韓国語用 MeCab 辞書 HanDic を R から利用するためのRパッケージおよびプロジェクトである。第一段階では Python や `reticulate` に依存せず、次の経路を採用する。
+`rhandic` は、現代韓国語用 MeCab 辞書 HanDic を R から利用するためのRパッケージおよびプロジェクトである。第一段階では Python や `reticulate` に依存せず、次の経路を採用する。
 
 ```text
 R public API
-  -> rmecabhandic compatibility/service layer
+  -> rhandic compatibility/service layer
   -> MeCab CLI adapter
   -> HanDic binary dictionary
 ```
@@ -19,11 +19,11 @@ R public API
 - [handic-py `a4d6ad6`](https://github.com/okikirmui/handic-py/tree/a4d6ad6bd30ff1d1b972ed5d457f07ee9287f4d4)
 - [RMeCab `2a11093`](https://github.com/IshidaMotohiro/RMeCab/tree/2a11093f6a69ee11584aa0e2e8b32a59d1b9f092)
 
-## 2. HanDic / handic-py / rmecabhandic の関係
+## 2. HanDic / handic-py / rhandic の関係
 
 HanDic は言語資源、学習済みモデル、辞書構築設定を所有する。`handic-py` は HanDic の binary snapshot、MeCab Python binding、`jamotools` を組み合わせ、パス解決、Jamo 変換、feature 解釈、高水準 API を提供する。
 
-`rmecabhandic` は `handic-py` のコードを呼ばず、その公開 API の意味と現在の実装結果を参照仕様とする。辞書の言語学的仕様は HanDic を正とし、API 上の選択（原形、未知語 fallback、漢字混じり表記）は `handic-py` を正とする。
+`rhandic` は `handic-py` のコードを呼ばず、その公開 API の意味と現在の実装結果を参照仕様とする。辞書の言語学的仕様は HanDic を正とし、API 上の選択（原形、未知語 fallback、漢字混じり表記）は `handic-py` を正とする。
 
 RMeCab は MeCab の初期化、node 走査、R オブジェクト生成の参考になるが、日本語辞書の feature 配列、品詞名、原形位置、native encoding 前提を継承しない。初期版は RMeCab に依存も fork もしない。
 
@@ -208,8 +208,8 @@ HanDic は UTF-8 を受け取るが、Hangul Syllables (`U+AC00..U+D7A3`) はそ
 優先順位を明示して探索する。
 
 1. 関数引数による明示指定
-2. `options("rmecabhandic.mecab"=..., "rmecabhandic.dicdir"=...)`
-3. 環境変数 `RMECABHANDIC_MECAB`, `RMECABHANDIC_DICDIR`
+2. `options("rhandic.mecab"=..., "rhandic.dicdir"=...)`
+3. 環境変数 `RHANDIC_MECAB`, `RHANDIC_DICDIR`
 4. package が同梱する dictionary
 5. OS別の既知の外部dictionary / MeCab pathと`Sys.which("mecab")`
 
@@ -325,7 +325,7 @@ HanDic に適さない部分：
 
 HanDic は BSD 3-Clause。source 配布では copyright notice、条件、disclaimer を保持し、binary dictionary 配布では同内容を documentation/other materials に再掲し、権利者・貢献者名を endorsement に使わない。`handic-py` wrapper code は MIT、同梱 HanDic は別の BSD 3-Clause (`LICENSE.handic`) である。
 
-`rmecabhandic` はHanDic `v20260503` binary snapshotを`inst/dic/handic`へ同梱し、`METADATA`、`SHA256SUMS`、`version`、`LICENSE.handic`で由来とライセンスを分離管理する。MeCab本体は同梱せず外部system requirementとする。
+`rhandic` はHanDic `v20260503` binary snapshotを`inst/dic/handic`へ同梱し、`METADATA`、`SHA256SUMS`、`version`、`LICENSE.handic`で由来とライセンスを分離管理する。MeCab本体は同梱せず外部system requirementとする。
 
 ## Open Questions
 

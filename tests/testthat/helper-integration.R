@@ -1,5 +1,5 @@
 handic_test_dicdir <- function() {
-  path <- Sys.getenv("RMECABHANDIC_TEST_DICDIR", unset = "")
+  path <- Sys.getenv("RHANDIC_TEST_DICDIR", unset = "")
   if (!nzchar(path)) {
     path <- tryCatch(
       handic_dicdir(),
@@ -8,7 +8,7 @@ handic_test_dicdir <- function() {
   }
   if (!nzchar(path)) {
     testthat::skip(
-      "A bundled or RMECABHANDIC_TEST_DICDIR dictionary is required."
+      "A bundled or RHANDIC_TEST_DICDIR dictionary is required."
     )
   }
   executable <- tryCatch(

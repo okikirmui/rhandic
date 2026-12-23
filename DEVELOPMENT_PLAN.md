@@ -1,4 +1,4 @@
-# rmecabhandic 開発計画
+# rhandic 開発計画
 
 ## 基本原則
 

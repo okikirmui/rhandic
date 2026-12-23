@@ -32,9 +32,9 @@ jobs:
         run: install.packages(".", repos = NULL, type = "source")
       - name: Run tests
         shell: Rscript {0}
-        run: testthat::test_package("rmecabhandic")
+        run: testthat::test_package("rhandic")
       - name: Verify bundled dictionary
         shell: Rscript {0}
         run: |
-          stopifnot(dir.exists(rmecabhandic::handic_dicdir()))
-          stopifnot(identical(rmecabhandic::handic_version(), "v20260503"))
+          stopifnot(dir.exists(rhandic::handic_dicdir()))
+          stopifnot(identical(rhandic::handic_version(), "v20260503"))

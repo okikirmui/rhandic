@@ -105,7 +105,7 @@ test_that("empty input returns stable empty R values", {
 })
 
 test_that("quoted commas in HanDic features are parsed as one field", {
-  fields <- rmecabhandic:::.parse_feature_csv(
+  fields <- rhandic:::.parse_feature_csv(
     'Symbol,コンマ,*,*,*,",",",",*,*,*,SP'
   )
 

@@ -18,7 +18,7 @@
 }
 
 .new_empty_mecabrc <- function() {
-  path <- tempfile(pattern = "rmecabhandic-", fileext = ".mecabrc")
+  path <- tempfile(pattern = "rhandic-", fileext = ".mecabrc")
   if (!file.create(path)) {
     stop("Could not create a temporary empty MeCab configuration.", call. = FALSE)
   }
@@ -26,7 +26,7 @@
 }
 
 .write_utf8_input <- function(text) {
-  path <- tempfile(pattern = "rmecabhandic-input-", fileext = ".txt")
+  path <- tempfile(pattern = "rhandic-input-", fileext = ".txt")
   con <- file(path, open = "wb")
   on.exit(close(con), add = TRUE)
   writeBin(charToRaw(enc2utf8(text)), con)
@@ -34,7 +34,7 @@
 }
 
 .new_output_path <- function(kind) {
-  path <- tempfile(pattern = paste0("rmecabhandic-", kind, "-"), fileext = ".txt")
+  path <- tempfile(pattern = paste0("rhandic-", kind, "-"), fileext = ".txt")
   if (!file.create(path)) {
     stop("Could not create a temporary MeCab output file.", call. = FALSE)
   }

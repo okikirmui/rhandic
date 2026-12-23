@@ -1,12 +1,12 @@
-citHeader("To cite the rmecabhandic R package:")
+citHeader("To cite the rhandic R package:")
 
 package_citation <- bibentry(
   bibtype = "Manual",
-  title = "rmecabhandic: R Interface to the HanDic MeCab Dictionary",
-  author = person("rmecabhandic", "contributors"),
+  title = "rhandic: R Interface to the HanDic MeCab Dictionary",
+  author = person("rhandic", "contributors"),
   year = "2026",
   note = "R package version 0.0.1",
-  url = "https://github.com/okikirmui/rmecabhandic"
+  url = "https://github.com/okikirmui/rhandic"
 )
 
 citHeader("When using the bundled dictionary content, also cite HanDic:")

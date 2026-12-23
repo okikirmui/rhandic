@@ -13,7 +13,7 @@ test_that("pure counting supports every grouping and stable sorting", {
   data <- .count_fixture()
 
   expect_identical(
-    rmecabhandic:::.count_high_level(data, "token"),
+    rhandic:::.count_high_level(data, "token"),
     data.frame(
       token = c("a", "b", "c", "z"),
       n = c(2L, 2L, 1L, 1L),
@@ -21,7 +21,7 @@ test_that("pure counting supports every grouping and stable sorting", {
     )
   )
   expect_identical(
-    rmecabhandic:::.count_high_level(data, "pos"),
+    rhandic:::.count_high_level(data, "pos"),
     data.frame(
       pos = c("NNG", "SF", "VV"),
       n = c(4L, 1L, 1L),
@@ -29,7 +29,7 @@ test_that("pure counting supports every grouping and stable sorting", {
     )
   )
 
-  token_pos <- rmecabhandic:::.count_high_level(data, "token_pos")
+  token_pos <- rhandic:::.count_high_level(data, "token_pos")
   expect_identical(names(token_pos), c("token", "pos", "n"))
   expect_type(token_pos$n, "integer")
 })
@@ -37,15 +37,15 @@ test_that("pure counting supports every grouping and stable sorting", {
 test_that("POS filtering validates and filters values", {
   data <- .count_fixture()
   expect_identical(
-    nrow(rmecabhandic:::.filter_high_level_pos(data, "NNG")),
+    nrow(rhandic:::.filter_high_level_pos(data, "NNG")),
     4L
   )
   expect_identical(
-    nrow(rmecabhandic:::.filter_high_level_pos(data, c("NNG", "VV"))),
+    nrow(rhandic:::.filter_high_level_pos(data, c("NNG", "VV"))),
     5L
   )
   expect_identical(
-    nrow(rmecabhandic:::.filter_high_level_pos(data, character())),
+    nrow(rhandic:::.filter_high_level_pos(data, character())),
     0L
   )
 
@@ -84,7 +84,7 @@ test_that("ko_count returns typed empty tables", {
 
 test_that("ko_count integrates base and surface modes", {
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
 
   texts <- c("공기 진짜 좋다.", "공기.")

@@ -1,10 +1,10 @@
 # R high-level API compatibility
 
 Phase 5Aで追加するR専用高水準APIと旧handicRの対応を示す。旧版の実装、
-ヘルプ、READMEを参照した。rmecabhandicはPython、reticulate、tibble、
+ヘルプ、READMEを参照した。rhandicはPython、reticulate、tibble、
 dplyrを実行時依存にせず、同梱HanDicとMeCab CLIによる低水準基盤を使う。
 
-| 関数 | 旧handicR | rmecabhandic | 互換性 | 変更理由 |
+| 関数 | 旧handicR | rhandic | 互換性 | 変更理由 |
 | -- | -------- | ------------ | --- | ---- |
 | `ko_tokenize()` | `text, mode = c("base", "surface")`。Python `handic`の結果を入力要素ごとのlistで返す。NA・空文字は空vector。 | 同じ引数とlist形状。常に文書IDをnamesに付ける。base欠損はsurfaceへフォールバック。 | 意味的互換 | Python依存を廃止し、Rネイティブ基盤で一文書一解析にした。文書IDを安定して保持する。 |
 | `ko_pos()` | `text, mode = c("base", "surface")`。整数doc_idを持つtibble。surfaceは別解析との長さ照合が必要。 | 同じ引数。入力名または生成・一意化したcharacter `doc_id`を持つbase data.frame。base/surfaceと世宗タグを同じノード列から作る。 | Rの型システム上変更が必要 | 追加依存を避け、文書名を保持する。別解析によるalignment失敗をなくす。 |
@@ -26,12 +26,12 @@ dplyrを実行時依存にせず、同梱HanDicとMeCab CLIによる低水準基
 
 ## `ko_dfm()`の互換性詳細
 
-| 項目 | 旧handicR | rmecabhandic | 互換性・変更理由 |
+| 項目 | 旧handicR | rhandic | 互換性・変更理由 |
 | -- | -------- | ------------ | -------- |
 | シグネチャ | `text, pos_keep, mode` | `text, mode, pos_keep` | 名前付き呼び出しは互換。Phase 5Bの統一APIにより位置引数順は変更。 |
-| mode | baseまたはsurface | baseまたはsurface | 意味的互換。rmecabhandicでは一回のノード解析から選択。 |
+| mode | baseまたはsurface | baseまたはsurface | 意味的互換。rhandicでは一回のノード解析から選択。 |
 | pos_keep | 文字vectorへ暗黙変換 | NULLまたはNAを含まないcharacter vector | 不正入力を明確にerrorとする。 |
-| 文書ID | 入力namesを条件付きで後付け | Phase 5Aと同じ生成・補完・一意化規則 | rmecabhandicの方が全入力で決定的。 |
+| 文書ID | 入力namesを条件付きで後付け | Phase 5Aと同じ生成・補完・一意化規則 | rhandicの方が全入力で決定的。 |
 | 空文書 | 集約時に脱落する可能性 | NA、空文字、filter後0件もDFM行として保持 | 意図的な堅牢化。 |
 | quanteda依存 | quantedaを使用 | Suggestsのquanteda 2.0.0以上 | `ko_dfm()`呼び出し時だけ必要。 |
 | Python/reticulate | 必須 | 不要 | RネイティブなHanDic/MeCab CLI基盤へ移行。 |
@@ -39,7 +39,7 @@ dplyrを実行時依存にせず、同梱HanDicとMeCab CLIによる低水準基
 
 ## ファイル入力APIの互換性詳細
 
-| 項目 | 旧handicR | rmecabhandic | 互換性・変更理由 |
+| 項目 | 旧handicR | rhandic | 互換性・変更理由 |
 | -- | -------- | ------------ | -------- |
 | シグネチャ | `ko_dfm_dir(dir, pattern, recursive, encoding, ...)`; `ko_freq_file(file, by, pos_keep, mode, encoding)` | `ko_dfm_dir(path, mode, pos_keep, pattern, recursive, encoding)`; `ko_freq_file(file, mode, by, pos_keep, encoding)` | 名前付き引数を推奨。旧版の位置引数順と`dir=`は移行が必要。 |
 | 文字コード | UTF-8既定で`readLines()` | UTF-8既定、明示encoding検証、先頭BOM除去 | 堅牢化。自動判定は行わない。 |

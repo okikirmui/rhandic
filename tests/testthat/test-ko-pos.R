@@ -1,6 +1,6 @@
 test_that("ko_pos has fixed columns, types, order, and Sejong tags", {
   dicdir <- handic_test_dicdir()
-  old <- options(rmecabhandic.dicdir = dicdir)
+  old <- options(rhandic.dicdir = dicdir)
   on.exit(options(old), add = TRUE)
 
   result <- ko_pos(c(
@@ -31,8 +31,8 @@ test_that("ko_pos selects base and surface from the same node stream", {
     list(surface = "R", fields = c("Unknown"))
   )
 
-  base <- rmecabhandic:::.nodes_to_high_level(nodes, "doc", 1L, "base")
-  surface <- rmecabhandic:::.nodes_to_high_level(
+  base <- rhandic:::.nodes_to_high_level(nodes, "doc", 1L, "base")
+  surface <- rhandic:::.nodes_to_high_level(
     nodes, "doc", 1L, "surface"
   )
 

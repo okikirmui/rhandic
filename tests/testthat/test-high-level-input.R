@@ -1,13 +1,13 @@
 test_that("document IDs are generated, completed, and made unique", {
   expect_identical(
-    rmecabhandic:::.normalize_document_ids(c("a", "b")),
+    rhandic:::.normalize_document_ids(c("a", "b")),
     c("text1", "text2")
   )
 
   text <- c("a", "b", "c", "d")
   names(text) <- c("doc", "doc", "", NA_character_)
   expect_identical(
-    rmecabhandic:::.normalize_document_ids(text),
+    rhandic:::.normalize_document_ids(text),
     c("doc", "doc_1", "text3", "text4")
   )
 })

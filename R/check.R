@@ -20,12 +20,12 @@
   if (nzchar(value)) value else NA_character_
 }
 
-#' Diagnose the rmecabhandic installation
+#' Diagnose the rhandic installation
 #'
 #' Performs read-only checks for MeCab, the active HanDic snapshot, required
 #' dictionary files, UTF-8 handling, and a small Korean parsing request.
 #'
-#' @return A structured list of class `rmecabhandic_check`.
+#' @return A structured list of class `rhandic_check`.
 #' @rdname handic_info
 #' @export
 handic_check <- function() {
@@ -100,14 +100,14 @@ handic_check <- function() {
     all(result$required_files) &&
     isTRUE(result$utf8) &&
     isTRUE(result$parse)
-  class(result) <- c("rmecabhandic_check", "list")
+  class(result) <- c("rhandic_check", "list")
   result
 }
 
 #' @rdname handic_info
 #' @export
-print.rmecabhandic_check <- function(x, ...) {
-  cat("rmecabhandic setup:", if (isTRUE(x$ok)) "OK" else "NOT OK", "\n")
+print.rhandic_check <- function(x, ...) {
+  cat("rhandic setup:", if (isTRUE(x$ok)) "OK" else "NOT OK", "\n")
   cat("  R:", x$r_version, "\n")
   cat("  OS:", x$os, "\n")
   cat("  MeCab:", x$mecab, "\n")

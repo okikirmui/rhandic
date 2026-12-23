@@ -2,7 +2,7 @@
 \alias{handic_dicdir}
 \alias{handic_version}
 \alias{handic_check}
-\alias{print.rmecabhandic_check}
+\alias{print.rhandic_check}
 \title{Inspect and Diagnose the HanDic Setup}
 \usage{
 handic_dicdir(path = NULL)
@@ -11,7 +11,7 @@ handic_version(dicdir = NULL)
 
 handic_check()
 
-\method{print}{rmecabhandic_check}(x, ...)
+\method{print}{rhandic_check}(x, ...)
 }
 \arguments{
 \item{path}{Optional explicit HanDic dictionary directory.}
@@ -27,5 +27,5 @@ test results. The print method returns its input invisibly.
 }
 \description{
 Reports the active HanDic path and version or performs a read-only diagnostic
-of the complete rmecabhandic setup.
+of the complete rhandic setup.
 }

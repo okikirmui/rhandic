@@ -1,7 +1,7 @@
-# rmecabhandic
+# rhandic
 
-`rmecabhandic`は、現代韓国語用MeCab辞書HanDicをRから利用するための
-パッケージプロジェクトです。Rの正式なパッケージ名は`rmecabhandic`です。
+`rhandic`は、現代韓国語用MeCab辞書HanDicをRから利用するための
+パッケージプロジェクトです。Rの正式なパッケージ名は`rhandic`です。
 
 Python版`handic-py`に対応する基本APIに加え、HanDicの漢字featureを使った
 漢字・ハングル混用表記を利用できます。
@@ -9,7 +9,7 @@ Python版`handic-py`に対応する基本APIに加え、HanDicの漢字feature�
 ## インストール
 
 ```r
-remotes::install_github("okikirmui/rmecabhandic")
+remotes::install_github("okikirmui/rhandic")
 ```
 
 HanDic `v20260503`の解析用binary snapshotはパッケージに同梱されます。
@@ -19,7 +19,7 @@ HanDic `v20260503`の解析用binary snapshotはパッケージに同梱され�
 ## 基本使用例
 
 ```r
-library(rmecabhandic)
+library(rhandic)
 
 pos_tag("한국어를 공부합니다.")
 tokenize_hangul("얼굴이 좋아 보여요.")
@@ -99,15 +99,15 @@ result$dictionary_version
 引数、次のoption、または環境変数で上書きできます。
 
 ```r
-options("rmecabhandic.dicdir" = "/path/to/external/handic")
-Sys.setenv(RMECABHANDIC_DICDIR = "/path/to/external/handic")
+options("rhandic.dicdir" = "/path/to/external/handic")
+Sys.setenv(RHANDIC_DICDIR = "/path/to/external/handic")
 ```
 
 MeCabも関数の`mecab`引数、option、環境変数で明示できます。
 
 ```r
-options("rmecabhandic.mecab" = "/path/to/mecab")
-Sys.setenv(RMECABHANDIC_MECAB = "/path/to/mecab")
+options("rhandic.mecab" = "/path/to/mecab")
+Sys.setenv(RHANDIC_MECAB = "/path/to/mecab")
 ```
 
 解決優先順位は、関数引数、R option、環境変数、同梱辞書、既知の外部

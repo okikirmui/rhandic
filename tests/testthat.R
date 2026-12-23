@@ -1,4 +1,4 @@
 library(testthat)
-library(rmecabhandic)
+library(rhandic)
 
-test_check("rmecabhandic")
+test_check("rhandic")
