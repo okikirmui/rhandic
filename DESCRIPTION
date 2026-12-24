@@ -1,7 +1,7 @@
 Package: rhandic
 Type: Package
 Title: Korean Morphological Analysis with HanDic and MeCab
-Version: 0.0.3
+Version: 0.1.0
 Authors@R:
     person("Yoshinori", "Sugai", email = "okikirmui+github@gmail.com",
            role = c("aut", "cre"))
