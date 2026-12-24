@@ -12,7 +12,7 @@ Python版`handic-py`に対応する基本APIに加え、HanDicの漢字feature�
 remotes::install_github("okikirmui/rhandic")
 ```
 
-HanDic `v20260503`の解析用binary snapshotはパッケージに同梱されます。
+HanDic `v20261101`の解析用binary snapshotはパッケージに同梱されます。
 別途必要なのはUTF-8対応のMeCab CLIです。Rtools、C++コンパイラ、Python、
 `reticulate`は必要ありません。
 

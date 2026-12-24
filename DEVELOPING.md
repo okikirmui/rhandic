@@ -7,10 +7,10 @@ which becomes `dic/handic` after installation.
 
 Current provenance:
 
-- Dictionary: HanDic `v20260503`
+- Dictionary: HanDic `v20261101`
 - Upstream: <https://github.com/okikirmui/handic>
 - Binary snapshot source: <https://github.com/okikirmui/handic-py>
-- Snapshot commit: `a4d6ad6bd30ff1d1b972ed5d457f07ee9287f4d4`
+- Snapshot commit: `66e7bdbc7e1e9ad2f0004f93396eed9dd26c6533`
 - License: BSD 3-Clause
 
 The binary dictionary is an upstream snapshot. Do not edit `char.bin`,

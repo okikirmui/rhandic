@@ -7,7 +7,7 @@ test_that("the installed package exposes its bundled HanDic snapshot", {
   expect_true(file.exists(file.path(dicdir, "METADATA")))
   expect_true(file.exists(file.path(dicdir, "SHA256SUMS")))
   expect_true(file.exists(file.path(dicdir, "LICENSE.handic")))
-  expect_identical(handic_version(), "v20260503")
+  expect_identical(handic_version(), "v20261101")
 })
 
 test_that("an explicit dictionary takes precedence over the bundle", {
@@ -93,7 +93,7 @@ test_that("setup diagnostics are structured and programmatically useful", {
       "dictionary_version", "required_files", "utf8", "parse", "messages"
     )
   )
-  expect_identical(result$dictionary_version, "v20260503")
+  expect_identical(result$dictionary_version, "v20261101")
   expect_true(all(result$required_files))
   expect_type(result$ok, "logical")
   expect_invisible(print(result))

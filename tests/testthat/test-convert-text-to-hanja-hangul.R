@@ -157,7 +157,7 @@ test_that("stored Python golden Hanja fixtures match", {
     check.names = FALSE
   )
 
-  expect_true(all(fixture$handic_dictionary_version == "v20260503"))
+  expect_true(all(fixture$handic_dictionary_version == "v20261101"))
   for (i in seq_len(nrow(fixture))) {
     expect_identical(
       convert_text_to_hanja_hangul(fixture$input[[i]], dicdir = dicdir),

@@ -68,7 +68,7 @@ jobs:
         run: |
           stopifnot(dir.exists(rhandic::handic_dicdir()))
           stopifnot(
-            identical(rhandic::handic_version(), "v20260503")
+            identical(rhandic::handic_version(), "v20261101")
           )
 
       - name: Verify morphological analysis

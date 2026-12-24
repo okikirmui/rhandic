@@ -2,7 +2,7 @@
 
 ## 基準
 
-この表は [handic-py `a4d6ad6`](https://github.com/okikirmui/handic-py/tree/a4d6ad6bd30ff1d1b972ed5d457f07ee9287f4d4) の実装を参照する。「完全互換」は値と意味を揃えられるもの、「意味的互換」は言語固有の container 型等だけが異なるもの、「Rの型システム上変更が必要」は `NA` や data frame 化など意図的な差を含むものとする。
+この表は [handic-py `66e7bdb`](https://github.com/okikirmui/handic-py/tree/66e7bdbc7e1e9ad2f0004f93396eed9dd26c6533) の実装を参照する。「完全互換」は値と意味を揃えられるもの、「意味的互換」は言語固有の container 型等だけが異なるもの、「Rの型システム上変更が必要」は `NA` や data frame 化など意図的な差を含むものとする。
 
 | Python API | R API | 入力 | 出力 | 互換性 | 備考 |
 |---|---|---|---|---|---|
@@ -210,7 +210,7 @@ README掲載の次の入力と期待値を`tests/testthat/test-basic-api-golden.
 - `받으셨지요.`
 - `집에서 놀았습니다.`
 
-golden testはHanDic `v20260503` snapshotを用いた開発環境で一致している。比較対象は
+golden testはHanDic `v20261101` snapshotを用いた開発環境で一致している。比較対象は
 raw Jamo surface、完成形surface、lemma、coarse POS、Sejong POSである。未知語
 `뷁`についても、feature index 5の`*`から完成形surfaceへfallbackすることを固定した。
 異なる辞書versionを用いる場合、結果差をR APIの仕様変更として扱わず、まず辞書、
