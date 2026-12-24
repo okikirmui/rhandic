@@ -1,3 +1,31 @@
+.mecab_input_buffer_size <- function(input) {
+  min_size <- 8192L
+  max_size <- 8192L * 640L
+
+  lines <- strsplit(
+    input,
+    "\n",
+    fixed = TRUE
+  )[[1L]]
+
+  line_sizes <- nchar(lines, type = "bytes")
+
+  required <- max(
+    c(min_size, line_sizes + 2L)
+  )
+
+  if (required > max_size) {
+    stop(
+      "The input line exceeds MeCab's maximum buffer size (",
+      max_size,
+      " bytes).",
+      call. = FALSE
+    )
+  }
+
+  as.integer(required)
+}
+
 .run_mecab_cli <- function(input, dicdir, mecab) {
   temporary_paths <- character()
   on.exit(unlink(temporary_paths, force = TRUE), add = TRUE)
@@ -13,7 +41,10 @@
 
   args <- c(
     "-r", .quote_process_arg(rc_path),
-    "-d", .quote_process_arg(dicdir)
+    "-d", .quote_process_arg(dicdir),
+    "-b", as.character(
+      .mecab_input_buffer_size(input)
+    )
   )
 
   status <- system2(
