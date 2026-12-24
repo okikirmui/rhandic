@@ -55,9 +55,16 @@
   count <- 0L
   for (line in lines) {
     tab <- regexpr("\t", line, fixed = TRUE)[[1L]]
-    if (tab < 0L) {
-      next
+    if (tab <= 1L || tab >= nchar(line)) {
+      stop(
+        "Malformed MeCab node: ",
+        line,
+        call. = FALSE
+      )
     }
+    # if (tab < 0L) {
+    #   next
+    # }
 
     count <- count + 1L
     nodes[[count]] <- list(
