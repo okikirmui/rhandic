@@ -151,3 +151,84 @@ test_that("no matching files and unreadable paths are reported", {
     Sys.chmod(locked_directory, mode = "0700")
   }
 })
+
+test_that("invalid UTF-8 files are rejected", {
+  path <- tempfile(fileext = ".txt")
+  on.exit(unlink(path), add = TRUE)
+
+  writeBin(
+    c(
+      charToRaw("valid text\n"),
+      as.raw(0xff)
+    ),
+    path
+  )
+
+  expect_error(
+    rhandic:::.read_text_file(path),
+    "Invalid UTF-8"
+  )
+})
+
+test_that("embedded NUL characters are rejected", {
+  path <- tempfile(fileext = ".txt")
+  on.exit(unlink(path), add = TRUE)
+
+  writeBin(
+    c(
+      charToRaw("abc"),
+      as.raw(0),
+      charToRaw("def")
+    ),
+    path
+  )
+
+  expect_error(
+    rhandic:::.read_text_file(path),
+    "Embedded NUL"
+  )
+})
+
+test_that("CP949 text is converted to UTF-8", {
+  path <- tempfile(fileext = ".txt")
+  on.exit(unlink(path), add = TRUE)
+
+  bytes <- tryCatch(
+    iconv(
+      "한국어",
+      from = "UTF-8",
+      to = "CP949",
+      toRaw = TRUE
+    )[[1L]],
+    error = function(error) NULL
+  )
+
+  if (is.null(bytes)) {
+    skip("CP949 is not supported on this platform.")
+  }
+
+  writeBin(bytes, path)
+
+  expect_identical(
+    rhandic:::.read_text_file(
+      path,
+      encoding = "CP949"
+    ),
+    "한국어"
+  )
+})
+
+test_that("a file without a final newline is accepted", {
+  path <- tempfile(fileext = ".txt")
+  on.exit(unlink(path), add = TRUE)
+
+  writeBin(
+    charToRaw("한국어"),
+    path
+  )
+
+  expect_identical(
+    rhandic:::.read_text_file(path),
+    "한국어"
+  )
+})

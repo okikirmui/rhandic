@@ -182,36 +182,172 @@ ko_dfm_dir <- function(
   invisible(recursive)
 }
 
+# .read_text_file <- function(file, encoding = "UTF-8") {
+#   path <- .validate_text_file(file)
+#   .validate_text_encoding(encoding)
+
+#   connection <- tryCatch(
+#     base::file(path, open = "rt", encoding = encoding),
+#     error = function(error) {
+#       stop(
+#         "Could not open text file '", path, "': ",
+#         conditionMessage(error),
+#         call. = FALSE
+#       )
+#     }
+#   )
+#   on.exit(close(connection), add = TRUE)
+#   lines <- tryCatch(
+#     readLines(connection, warn = FALSE),
+#     error = function(error) {
+#       stop(
+#         "Could not read text file '", path, "' using encoding '",
+#         encoding, "': ", conditionMessage(error),
+#         call. = FALSE
+#       )
+#     }
+#   )
+
+#   if (length(lines) > 0L && startsWith(lines[[1L]], "\ufeff")) {
+#     lines[[1L]] <- substring(lines[[1L]], 2L)
+#   }
+#   paste(lines, collapse = "\n")
+# }
 .read_text_file <- function(file, encoding = "UTF-8") {
   path <- .validate_text_file(file)
   .validate_text_encoding(encoding)
 
-  connection <- tryCatch(
-    base::file(path, open = "rt", encoding = encoding),
-    error = function(error) {
-      stop(
-        "Could not open text file '", path, "': ",
-        conditionMessage(error),
-        call. = FALSE
-      )
-    }
-  )
-  on.exit(close(connection), add = TRUE)
-  lines <- tryCatch(
-    readLines(connection, warn = FALSE),
-    error = function(error) {
-      stop(
-        "Could not read text file '", path, "' using encoding '",
-        encoding, "': ", conditionMessage(error),
-        call. = FALSE
-      )
-    }
+  size <- file.info(path)$size
+
+  if (is.na(size)) {
+    stop(
+      "Could not determine file size: ",
+      path,
+      call. = FALSE
+    )
+  }
+
+  if (size == 0) {
+    return("")
+  }
+
+  if (size > .Machine$integer.max) {
+    stop(
+      "Text file is too large: ",
+      path,
+      call. = FALSE
+    )
+  }
+
+  connection <- base::file(
+    path,
+    open = "rb"
   )
 
-  if (length(lines) > 0L && startsWith(lines[[1L]], "\ufeff")) {
-    lines[[1L]] <- substring(lines[[1L]], 2L)
+  on.exit(close(connection), add = TRUE)
+
+  bytes <- readBin(
+    connection,
+    what = "raw",
+    n = size
+  )
+
+  if (length(bytes) != size) {
+    stop(
+      "Incomplete file read: ",
+      path,
+      call. = FALSE
+    )
   }
-  paste(lines, collapse = "\n")
+
+  encoding_key <- toupper(
+    gsub("[-_]", "", encoding)
+  )
+
+  if (identical(encoding_key, "UTF8")) {
+    converted <- bytes
+  } else {
+    converted <- tryCatch(
+      iconv(
+        list(bytes),
+        from = encoding,
+        to = "UTF-8",
+        sub = NA,
+        toRaw = TRUE
+      )[[1L]],
+      warning = function(warning) {
+        stop(
+          "Encoding conversion warning in '",
+          path,
+          "': ",
+          conditionMessage(warning),
+          call. = FALSE
+        )
+      },
+      error = function(error) {
+        stop(
+          "Encoding conversion failed for '",
+          path,
+          "': ",
+          conditionMessage(error),
+          call. = FALSE
+        )
+      }
+    )
+  }
+
+  if (is.null(converted)) {
+    stop(
+      "Encoding conversion failed for '",
+      path,
+      "' using encoding '",
+      encoding,
+      "'.",
+      call. = FALSE
+    )
+  }
+
+  if (any(converted == as.raw(0))) {
+    stop(
+      "Embedded NUL character in: ",
+      path,
+      call. = FALSE
+    )
+  }
+
+  text <- rawToChar(converted)
+
+  if (!validUTF8(text)) {
+    stop(
+      "Invalid UTF-8 text in: ",
+      path,
+      call. = FALSE
+    )
+  }
+
+  Encoding(text) <- "UTF-8"
+
+  # Remove a leading UTF-8 BOM.
+  if (startsWith(text, "\ufeff")) {
+    text <- substring(text, 2L)
+  }
+
+  # Normalize line endings.
+  text <- gsub(
+    "\r\n|\r",
+    "\n",
+    text
+  )
+
+  # Preserve the previous readLines() behavior.
+  text <- sub(
+    "\n\\z",
+    "",
+    text,
+    perl = TRUE
+  )
+
+  text
 }
 
 .relative_document_ids <- function(files, root, recursive) {

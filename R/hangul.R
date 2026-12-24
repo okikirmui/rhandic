@@ -40,14 +40,56 @@
   point
 }
 
+# .validate_text_scalar <- function(text) {
+#   if (!is.character(text) || length(text) != 1 || is.na(text)) {
+#     stop("text must be a non-NA character scalar.", call. = FALSE)
+#   }
+#   if (!validUTF8(text)) {
+#     stop("text must be valid UTF-8.", call. = FALSE)
+#   }
+#   enc2utf8(text)
+# }
 .validate_text_scalar <- function(text) {
-  if (!is.character(text) || length(text) != 1 || is.na(text)) {
-    stop("text must be a non-NA character scalar.", call. = FALSE)
+  if (
+    !is.character(text) ||
+      length(text) != 1L ||
+      is.na(text)
+  ) {
+    stop(
+      "text must be a non-NA character scalar.",
+      call. = FALSE
+    )
   }
-  if (!validUTF8(text)) {
-    stop("text must be valid UTF-8.", call. = FALSE)
+
+  if (identical(Encoding(text), "bytes")) {
+    stop(
+      "text must not use bytes encoding.",
+      call. = FALSE
+    )
   }
-  enc2utf8(text)
+
+  if (!validEnc(text)) {
+    stop(
+      "text has an invalid encoding.",
+      call. = FALSE
+    )
+  }
+
+  text <- iconv(
+    text,
+    from = "",
+    to = "UTF-8",
+    sub = NA
+  )
+
+  if (is.na(text) || !validUTF8(text)) {
+    stop(
+      "text must be convertible to valid UTF-8.",
+      call. = FALSE
+    )
+  }
+
+  text
 }
 
 #' Convert modern Hangul syllables to HanDic Jamo

@@ -24,3 +24,16 @@ test_that("invalid inputs are rejected before MeCab execution", {
   expect_error(hangul_to_jamo(NA_character_), "non-NA character scalar")
   expect_error(hangul_to_jamo(c("가", "나")), "character scalar")
 })
+
+test_that("Latin-1 strings are converted to UTF-8", {
+  text <- rawToChar(
+    as.raw(c(0x63, 0x61, 0x66, 0xe9))
+  )
+
+  Encoding(text) <- "latin1"
+
+  expect_identical(
+    rhandic:::.validate_text_scalar(text),
+    "caf\u00e9"
+  )
+})
